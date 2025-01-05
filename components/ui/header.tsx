@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PhoneCallIcon } from "lucide-react";
 import Logo from "./logo";
 
 export default function Header() {
@@ -11,23 +11,39 @@ export default function Header() {
             <Logo />
           </div>
 
+          <ul className="flex space-x-8 p-4 text-black text-lg font-light">
+            <li className="relative">
+              <a href="#top" className="hover:text-gray-600">
+                Accueil
+              </a>
+              <span className="absolute bottom-[-2px] left-0 w-full h-[2px] bg-black block"></span>
+            </li>
+            <li>
+              <a href="#services" className="hover:text-gray-600">
+                Services IA
+              </a>
+            </li>
+            <li>
+              <a href="#method" className="hover:text-gray-600">
+                Notre méthode
+              </a>
+            </li>
+          </ul>
+
           {/* Desktop sign in links */}
           <ul className="flex flex-1 items-center justify-end gap-3">
             <li>
-              <Link
-                href="/signin"
-                className="btn-sm bg-white text-gray-800 shadow hover:bg-gray-50"
+              <a
+                className="btn group mb-4 w-full bg-gradient-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow hover:bg-[length:100%_150%] sm:mb-0 sm:w-auto"
+                href="#0"
               >
-                Login
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/signup"
-                className="btn-sm bg-gray-800 text-gray-200 shadow hover:bg-gray-900"
-              >
-                Register
-              </Link>
+                <span className="relative inline-flex items-center">
+                  Contactez nous
+                  <span className="ml-1 tracking-normal text-blue-300 transition-transform group-hover:translate-x-0.5">
+                    <PhoneCallIcon width={16} height={16} />
+                  </span>
+                </span>
+              </a>
             </li>
           </ul>
         </div>

@@ -36,10 +36,10 @@ export default function LargeTestimonial() {
               it's become my go-to tool for everything.”
             </p>
             <div className="text-sm font-medium text-gray-500">
-              <span className="text-gray-700">Mary Sullivan</span>{" "}
+              <span className="text-gray-700">Pablo Szefner</span>{" "}
               <span className="text-gray-400">/</span>{" "}
               <a className="text-blue-500" href="#0">
-                CTO at Microsoft
+                CEO de PlatanoMelon
               </a>
             </div>
           </div>

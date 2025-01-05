@@ -1,19 +1,16 @@
-export const metadata = {
-  title: "Home - Simple",
-  description: "Page description",
-};
+"use client";
 
-import Hero from "@/components/hero-home";
-import BusinessCategories from "@/components/business-categories";
-import FeaturesPlanet from "@/components/features-planet";
-import LargeTestimonial from "@/components/large-testimonial";
-import Cta from "@/components/cta";
+import Hero from "@/components/landing/hero-home";
+import BusinessCategories from "@/components/landing/business-categories";
+import FeaturesPlanet from "@/components/landing/features-planet";
+import LargeTestimonial from "@/components/landing/large-testimonial";
+import Cta from "@/components/landing/cta";
+import ServicesTab from "@/components/landing/services";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <BusinessCategories />
       <FeaturesPlanet />
       <LargeTestimonial />
       <Cta />
