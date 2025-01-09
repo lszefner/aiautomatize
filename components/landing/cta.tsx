@@ -1,7 +1,15 @@
 import Image from "next/image";
 import Stripes from "@/public/images/stripes-dark.svg";
+import { PopupModal } from "react-calendly";
+import { useState } from "react";
 
 export default function Cta() {
+  const [isCalendlyOpen, setCalendlyOpen] = useState(false);
+
+  const handleOpenCalendly = () => {
+    setCalendlyOpen(true);
+  };
+
   return (
     <section className="mb-8">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -34,9 +42,9 @@ export default function Cta() {
               Automatisez et faites évoluer votre entreprise avec l'IA
             </h2>
             <div className="mx-auto max-w-xs sm:flex sm:max-w-none sm:justify-center">
-              <a
+              <button
                 className="btn group mb-4 w-full bg-gradient-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow hover:bg-[length:100%_150%] sm:mb-0 sm:w-auto"
-                href="#0"
+                onClick={handleOpenCalendly}
               >
                 <span className="relative inline-flex items-center font-bold">
                   Découvrez comment
@@ -44,7 +52,19 @@ export default function Cta() {
                     -&gt;
                   </span>
                 </span>
-              </a>
+              </button>
+              {isCalendlyOpen && (
+                <PopupModal
+                  url="https://calendly.com/liamszefner/30min"
+                  rootElement={
+                    (typeof document !== "undefined" &&
+                      document.getElementById("root")) ||
+                    document.body
+                  }
+                  open={isCalendlyOpen}
+                  onModalClose={() => setCalendlyOpen(false)}
+                />
+              )}
             </div>
           </div>
         </div>

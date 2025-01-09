@@ -9,8 +9,16 @@ import Avatar06 from "@/public/images/avatar-06.jpg";
 import { ReactTyped } from "react-typed";
 import { PhoneCall } from "lucide-react";
 import BusinessCategories from "./business-categories";
+import { PopupModal } from "react-calendly";
+import { useState } from "react";
 
 export default function HeroHome() {
+  const [isCalendlyOpen, setCalendlyOpen] = useState(false);
+
+  const handleOpenCalendly = () => {
+    setCalendlyOpen(true);
+  };
+
   return (
     <section className="relative" id="top">
       <PageIllustration />
@@ -36,35 +44,35 @@ export default function HeroHome() {
                   src={Avatar02}
                   width={32}
                   height={32}
-                  alt="Avatar 01"
+                  alt="Avatar 02"
                 />
                 <Image
                   className="box-content rounded-full border-2 border-gray-50"
                   src={Avatar03}
                   width={32}
                   height={32}
-                  alt="Avatar 02"
+                  alt="Avatar 03"
                 />
                 <Image
                   className="box-content rounded-full border-2 border-gray-50"
                   src={Avatar04}
                   width={32}
                   height={32}
-                  alt="Avatar 03"
+                  alt="Avatar 04"
                 />
                 <Image
                   className="box-content rounded-full border-2 border-gray-50"
                   src={Avatar05}
                   width={32}
                   height={32}
-                  alt="Avatar 04"
+                  alt="Avatar 05"
                 />
                 <Image
                   className="box-content rounded-full border-2 border-gray-50"
                   src={Avatar06}
                   width={32}
                   height={32}
-                  alt="Avatar 05"
+                  alt="Avatar 06"
                 />
               </div>
             </div>
@@ -98,9 +106,9 @@ export default function HeroHome() {
                   data-aos="zoom-y-out"
                   data-aos-delay={450}
                 >
-                  <a
+                  <button
+                    onClick={handleOpenCalendly}
                     className="btn group mb-4 w-full bg-gradient-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow hover:bg-[length:100%_150%] sm:mb-0 sm:w-auto"
-                    href="#0"
                   >
                     <span className="relative inline-flex items-center font-bold text-lg">
                       Parlons en
@@ -108,7 +116,19 @@ export default function HeroHome() {
                         <PhoneCall />
                       </span>
                     </span>
-                  </a>
+                  </button>
+                  {isCalendlyOpen && (
+                    <PopupModal
+                      url="https://calendly.com/liamszefner/30min"
+                      rootElement={
+                        (typeof document !== "undefined" &&
+                          document.getElementById("root")) ||
+                        document.body
+                      }
+                      open={isCalendlyOpen}
+                      onModalClose={() => setCalendlyOpen(false)}
+                    />
+                  )}
                 </div>
               </div>
             </div>
