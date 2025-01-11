@@ -1,4 +1,4 @@
 1- n8n.io for automations
-2- flowise ai for AI agents (custom for client)
+# 2- flowise ai for AI agents (custom for client)
 3- Chatwood for AI Chatbot hosting and dashboard (client dashboard)
-4- Tixae for AI agent handling and main dashboard (for me)
+4- Vapi for inbound and outbound calling AI Agents
