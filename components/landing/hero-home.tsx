@@ -77,28 +77,35 @@ export default function HeroHome() {
               </div>
             </div>
             <h1
-              className="mb-6 border-y text-5xl font-bold [border-image:linear-gradient(to_right,transparent,theme(colors.slate.300/.8),transparent)1] md:text-6xl"
+              className="mb-6 border-y text-5xl font-bold [border-image:linear-gradient(to_right,transparent,theme(colors.slate.300/.8),transparent)1] lg:text-6xl"
               data-aos="zoom-y-out"
               data-aos-delay={150}
             >
-              Automatisez avec l'IA : <br />
+              Boostez vos ventes avec l'IA : <br />
               <ReactTyped
-                strings={["Service client", "Site web", "WhatsApp", "Appels"]}
+                strings={[
+                  "Gestion des stocks automatisée",
+                  "Recommandations produits intelligentes",
+                  "Chatbots pour e-commerce",
+                  "Suivi des commandes optimisé",
+                ]}
                 typeSpeed={60}
                 backSpeed={50}
                 backDelay={2000}
                 loop
               />{" "}
             </h1>
+
             <div className="mx-auto max-w-3xl">
               <p
                 className="mb-8 text-lg text-gray-700"
                 data-aos="zoom-y-out"
                 data-aos-delay={300}
               >
-                Obtenez plus de ventes, plus de temps et des clients plus
-                satisfaits en automatisant le service client de votre entreprise
-                en moins de 45 jours. Planifiez une réunion avec nous.
+                Développez votre entreprise en ligne grâce à des outils
+                automatisés pour transformer vos visiteurs en clients. Nous vous
+                aidons à générer plus de revenus tout en économisant du temps.
+                Parlez avec un expert dès aujourd'hui.
               </p>
               <div className="relative before:absolute before:inset-0 before:border-y before:[border-image:linear-gradient(to_right,transparent,theme(colors.slate.300/.8),transparent)1]">
                 <div
@@ -111,7 +118,7 @@ export default function HeroHome() {
                     className="btn group mb-4 w-full bg-gradient-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow hover:bg-[length:100%_150%] sm:mb-0 sm:w-auto"
                   >
                     <span className="relative inline-flex items-center font-bold text-lg">
-                      Parlons en
+                      Discutons de vos besoins
                       <span className="ml-1 tracking-normal text-blue-300 transition-transform group-hover:translate-x-0.5">
                         <PhoneCall />
                       </span>
