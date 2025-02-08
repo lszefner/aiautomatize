@@ -1,4 +1,8 @@
+import { useLanguage } from "@/app/contexts/LanguageContext";
+
 export default function FeaturesPlanet() {
+  const { t } = useLanguage();
+
   return (
     <section
       className="relative before:absolute before:inset-0 before:-z-20 before:bg-gray-900"
@@ -9,8 +13,7 @@ export default function FeaturesPlanet() {
           {/* Section header */}
           <div className="mx-auto max-w-3xl pb-16 text-center md:pb-20">
             <h2 className="text-3xl font-bold text-gray-200 md:text-4xl">
-              Résultats obtenus par nos clients après avoir implémenté notre
-              système
+              {t.features.title}
             </h2>
           </div>
           {/* Grid */}
@@ -25,11 +28,10 @@ export default function FeaturesPlanet() {
                 >
                   <path d="M2 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4Zm2-4a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V4a4 4 0 0 0-4-4H4Zm1 10a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2H5Z" />
                 </svg>
-                <span>Moins de coûts</span>
+                <span>{t.features.conversion.title}</span>
               </h3>
               <p className="text-[15px] text-gray-400">
-                Réduisez les coûts liés à la gestion de messages répétitifs en
-                déléguant cette tâche à une intelligence artificielle.
+                {t.features.conversion.description}
               </p>
             </article>
             <article>
@@ -42,11 +44,10 @@ export default function FeaturesPlanet() {
                 >
                   <path d="M14.29 2.614a1 1 0 0 0-1.58-1.228L6.407 9.492l-3.199-3.2a1 1 0 1 0-1.414 1.415l4 4a1 1 0 0 0 1.496-.093l7-9ZM1 14a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H1Z" />
                 </svg>
-                <span>Plus de qualité</span>
+                <span>{t.features.automation.title}</span>
               </h3>
               <p className="text-[15px] text-gray-400">
-                Obtenez des résultats constants sans dépendre de la
-                disponibilité 24/7 de votre équipe pour répondre aux messages.
+                {t.features.automation.description}
               </p>
             </article>
             <article>
@@ -85,7 +86,7 @@ export default function FeaturesPlanet() {
               </h3>
               <p className="text-[15px] text-gray-400">
                 Fournissez des réponses immédiates, claires et concises à vos
-                prospects, quel que soit le jour ou l’heure.
+                prospects, quel que soit le jour ou l'heure.
               </p>
             </article>
             <article>
@@ -118,7 +119,7 @@ export default function FeaturesPlanet() {
                 <span>Contrôle accru</span>
               </h3>
               <p className="text-[15px] text-gray-400">
-                Suivez l’avancement des conversations avec vos prospects et
+                Suivez l'avancement des conversations avec vos prospects et
                 clients et surveillez le fonctionnement des automatisations.
               </p>
             </article>

@@ -1,7 +1,10 @@
 import Image from "next/image";
 import TestimonialImg from "@/public/images/large-testimonial.jpg";
+import { useLanguage } from "@/app/contexts/LanguageContext";
 
 export default function LargeTestimonial() {
+  const { t } = useLanguage();
+
   return (
     <section>
       <div className="mx-auto max-w-2xl px-4 sm:px-6">
@@ -30,19 +33,13 @@ export default function LargeTestimonial() {
               />
             </div>
             <p className="text-2xl font-bold text-gray-900">
-              “AI Automatize a transformé la{" "}
-              <em className="italic text-gray-500">
-                gestion de mon entreprise.
-              </em>{" "}
-              Grâce à ses outils d'automatisation et d'IA, j'ai économisé du
-              temps et amélioré l'expérience client, tout en augmentant mes
-              ventes.”
+              "{t.testimonial.quote}"
             </p>
             <div className="text-sm font-medium text-gray-500">
-              <span className="text-gray-700">Pablo Szefner</span>{" "}
+              <span className="text-gray-700">{t.testimonial.author}</span>{" "}
               <span className="text-gray-400">/</span>{" "}
               <a className="text-blue-500" href="#0">
-                CEO de PlatanoMelon
+                {t.testimonial.role}
               </a>
             </div>
           </div>

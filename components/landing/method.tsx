@@ -1,31 +1,30 @@
 import PageIllustration from "@/components/landing/page-illustration";
 import { Briefcase, CheckCircle, PlayCircle, Calendar } from "lucide-react";
 import { useState } from "react";
+import { useLanguage } from "@/app/contexts/LanguageContext";
 
 export default function Method() {
+  const { t } = useLanguage();
+
   const steps = [
     {
-      title: "Premier Contact",
-      description:
-        "Nous analysons vos processus métiers actuels pour identifier les zones à optimiser et automatiser.",
+      title: t.method.steps.discovery.title,
+      description: t.method.steps.discovery.description,
       icon: <Briefcase size={40} color="blue" />,
     },
     {
-      title: "Identification des Cas d'Usage",
-      description:
-        "Après avoir compris les flux de travail existants, nous élaborons un plan étape par étape pour atteindre les objectifs fixés.",
+      title: t.method.steps.strategy.title,
+      description: t.method.steps.strategy.description,
       icon: <CheckCircle size={40} color="green" />,
     },
     {
-      title: "Création d'une Démo",
-      description:
-        "Avec l'audit et la stratégie en place, nous mettons en œuvre le système à l'aide des outils et plateformes nécessaires.",
+      title: t.method.steps.implementation.title,
+      description: t.method.steps.implementation.description,
       icon: <PlayCircle size={40} color="purple" />,
     },
     {
-      title: "Planification du Projet",
-      description:
-        "Après validation de la version finale, nous activons le système et ajustons en continu pour des résultats optimaux.",
+      title: t.method.steps.optimization.title,
+      description: t.method.steps.optimization.description,
       icon: <Calendar size={40} color="orange" />,
     },
   ];
@@ -43,12 +42,10 @@ export default function Method() {
               data-aos="zoom-y-out"
               data-aos-delay={150}
             >
-              Notre Méthode de Travail
+              {t.method.title}
             </h1>
             <p className="mx-auto max-w-3xl text-lg text-gray-700">
-              Notre processus en plusieurs étapes garantit une mise en œuvre
-              fluide et efficace de l'automatisation alimentée par l'IA pour
-              votre entreprise.
+              {t.method.subtitle}
             </p>
           </div>
           {/* Steps Section */}

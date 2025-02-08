@@ -1,14 +1,31 @@
+import { useLanguage } from "@/app/contexts/LanguageContext";
 import { PhoneCallIcon } from "lucide-react";
 import Logo from "./logo";
 import { useState } from "react";
 import { PopupModal } from "react-calendly";
+import { GB, ES, FR } from "country-flag-icons/react/3x2";
+
+const flagComponents = {
+  en: GB,
+  es: ES,
+  fr: FR,
+};
+
+const languageNames = {
+  en: "English",
+  es: "Español",
+  fr: "Français",
+};
 
 export default function Header() {
+  const { language, setLanguage, t } = useLanguage();
   const [isCalendlyOpen, setCalendlyOpen] = useState(false);
 
   const handleOpenCalendly = () => {
     setCalendlyOpen(true);
   };
+
+  const FlagIcon = flagComponents[language];
 
   return (
     <header className="fixed top-2 z-30 w-full md:top-6">
@@ -20,32 +37,58 @@ export default function Header() {
           </div>
 
           <ul className="flex space-x-8 p-4 text-black text-lg font-light">
-            <li className="relative">
+            <li>
               <a href="#top" className="hover:text-gray-600">
-                Accueil
+                {t.navigation.home}
               </a>
             </li>
             <li>
               <a href="#resultats" className="hover:text-gray-600">
-                Nos Résultats
+                {t.navigation.results}
               </a>
             </li>
             <li>
               <a href="#methode" className="hover:text-gray-600">
-                Notre méthode
+                {t.navigation.method}
               </a>
             </li>
           </ul>
 
           {/* Desktop sign in links */}
-          <ul className="flex flex-1 items-center justify-end gap-3">
+          <ul className="flex flex-1 items-center justify-end gap-6">
+            <li className="relative group">
+              <button className="flex items-center gap-2 text-gray-600 hover:text-gray-900 text-lg">
+                <FlagIcon className="w-5 h-5" />
+                <span className="text-sm">{languageNames[language]}</span>
+              </button>
+              <div className="absolute right-0 mt-2 w-32 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                {Object.entries(languageNames).map(([lang, name]) => {
+                  const Flag =
+                    flagComponents[lang as keyof typeof flagComponents];
+                  return (
+                    <button
+                      key={lang}
+                      onClick={() =>
+                        setLanguage(lang as keyof typeof flagComponents)
+                      }
+                      className={`flex items-center gap-2 w-full px-4 py-2 hover:bg-gray-100 ${
+                        language === lang ? "text-blue-500" : ""
+                      }`}
+                    >
+                      <Flag className="w-5 h-5" />
+                      <span className="text-sm">{name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </li>
             <li>
               <button
                 className="btn group mb-4 w-full bg-gradient-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow hover:bg-[length:100%_150%] sm:mb-0 sm:w-auto"
                 onClick={handleOpenCalendly}
               >
                 <span className="relative inline-flex items-center">
-                  Contactez nous
+                  {t.navigation.contact}
                   <span className="ml-1 tracking-normal text-blue-300 transition-transform group-hover:translate-x-0.5">
                     <PhoneCallIcon width={16} height={16} />
                   </span>

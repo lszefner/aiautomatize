@@ -2,8 +2,10 @@ import Image from "next/image";
 import Stripes from "@/public/images/stripes-dark.svg";
 import { PopupModal } from "react-calendly";
 import { useState } from "react";
+import { useLanguage } from "@/app/contexts/LanguageContext";
 
 export default function Cta() {
+  const { t } = useLanguage();
   const [isCalendlyOpen, setCalendlyOpen] = useState(false);
 
   const handleOpenCalendly = () => {
@@ -37,34 +39,38 @@ export default function Cta() {
               alt="Stripes"
             />
           </div>
-          <div className="px-4 py-12 md:px-12 md:py-20">
-            <h2 className="mb-6 border-y text-3xl font-bold text-gray-200 [border-image:linear-gradient(to_right,transparent,theme(colors.slate.700/.7),transparent)1] md:mb-12 md:text-4xl">
-              Automatisez et faites évoluer votre entreprise avec l'IA
-            </h2>
-            <div className="mx-auto max-w-xs sm:flex sm:max-w-none sm:justify-center">
-              <button
-                className="btn group mb-4 w-full bg-gradient-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow hover:bg-[length:100%_150%] sm:mb-0 sm:w-auto"
-                onClick={handleOpenCalendly}
-              >
-                <span className="relative inline-flex items-center font-bold">
-                  Découvrez comment
-                  <span className="ml-1 tracking-normal text-blue-300 transition-transform group-hover:translate-x-0.5">
-                    -&gt;
-                  </span>
-                </span>
-              </button>
-              {isCalendlyOpen && (
-                <PopupModal
-                  url="https://calendly.com/liamszefner/30min"
-                  rootElement={
-                    (typeof document !== "undefined" &&
-                      document.getElementById("root")) ||
-                    document.body
-                  }
-                  open={isCalendlyOpen}
-                  onModalClose={() => setCalendlyOpen(false)}
-                />
-              )}
+          <div className="pb-12 md:pb-20">
+            <div className="bg-gray-900 rounded-lg">
+              <div className="px-4 py-12 md:px-12 md:py-20">
+                <h2 className="mb-6 border-y text-3xl font-bold text-gray-200 [border-image:linear-gradient(to_right,transparent,theme(colors.slate.700/.7),transparent)1] md:mb-12 md:text-4xl">
+                  {t.cta.title}
+                </h2>
+                <div className="mx-auto max-w-xs sm:flex sm:max-w-none sm:justify-center">
+                  <button
+                    className="btn group mb-4 w-full bg-gradient-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow hover:bg-[length:100%_150%] sm:mb-0 sm:w-auto"
+                    onClick={handleOpenCalendly}
+                  >
+                    <span className="relative inline-flex items-center font-bold">
+                      {t.cta.button}
+                      <span className="ml-1 tracking-normal text-blue-300 transition-transform group-hover:translate-x-0.5">
+                        -&gt;
+                      </span>
+                    </span>
+                  </button>
+                  {isCalendlyOpen && (
+                    <PopupModal
+                      url="https://calendly.com/liamszefner/30min"
+                      rootElement={
+                        (typeof document !== "undefined" &&
+                          document.getElementById("root")) ||
+                        document.body
+                      }
+                      open={isCalendlyOpen}
+                      onModalClose={() => setCalendlyOpen(false)}
+                    />
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>
