@@ -9,6 +9,12 @@ export type TranslationKeys = {
     title: string;
     subtitle: string;
     ctaButton: string;
+    typed: {
+      first: string;
+      second: string;
+      third: string;
+      fourth: string;
+    };
   };
   features: {
     title: string;
