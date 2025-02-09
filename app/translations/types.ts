@@ -20,6 +20,22 @@ export type TranslationKeys = {
       title: string;
       description: string;
     };
+    cost: {
+      title: string;
+      description: string;
+    };
+    speed: {
+      title: string;
+      description: string;
+    };
+    time: {
+      title: string;
+      description: string;
+    };
+    control: {
+      title: string;
+      description: string;
+    };
   };
   method: {
     title: string;
