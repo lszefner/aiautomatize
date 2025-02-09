@@ -11,9 +11,11 @@ import { PhoneCall } from "lucide-react";
 import BusinessCategories from "./business-categories";
 import { PopupModal } from "react-calendly";
 import { useState } from "react";
+import { useLanguage } from "@/app/contexts/LanguageContext";
 
 export default function HeroHome() {
   const [isCalendlyOpen, setCalendlyOpen] = useState(false);
+  const { t } = useLanguage();
 
   const handleOpenCalendly = () => {
     setCalendlyOpen(true);
@@ -81,13 +83,13 @@ export default function HeroHome() {
               data-aos="zoom-y-out"
               data-aos-delay={150}
             >
-              Boostez vos ventes avec l'IA : <br />
+              {t.hero.title} <br />
               <ReactTyped
                 strings={[
-                  "Gestion des stocks automatisée",
-                  "Recommandations produits intelligentes",
-                  "Chatbots pour e-commerce",
-                  "Suivi des commandes optimisé",
+                  t.hero.typed.first,
+                  t.hero.typed.second,
+                  t.hero.typed.third,
+                  t.hero.typed.fourth,
                 ]}
                 typeSpeed={60}
                 backSpeed={50}
@@ -102,10 +104,7 @@ export default function HeroHome() {
                 data-aos="zoom-y-out"
                 data-aos-delay={300}
               >
-                Développez votre entreprise en ligne grâce à des outils
-                automatisés pour transformer vos visiteurs en clients. Nous vous
-                aidons à générer plus de revenus tout en économisant du temps.
-                Parlez avec un expert dès aujourd'hui.
+                {t.hero.subtitle}
               </p>
               <div className="relative before:absolute before:inset-0 before:border-y before:[border-image:linear-gradient(to_right,transparent,theme(colors.slate.300/.8),transparent)1]">
                 <div
@@ -118,7 +117,7 @@ export default function HeroHome() {
                     className="btn group mb-4 w-full bg-gradient-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow hover:bg-[length:100%_150%] sm:mb-0 sm:w-auto"
                   >
                     <span className="relative inline-flex items-center font-bold text-lg">
-                      Discutons de vos besoins
+                      {t.navigation.contact}
                       <span className="ml-1 tracking-normal text-blue-300 transition-transform group-hover:translate-x-0.5">
                         <PhoneCall />
                       </span>

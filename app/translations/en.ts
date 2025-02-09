@@ -10,6 +10,12 @@ export const en = {
     subtitle:
       "Develop your online business with automated tools to convert visitors into customers. We help you generate more revenue while saving time. Talk to an expert today.",
     ctaButton: "Let's Discuss Your Needs",
+    typed: {
+      first: "E-commerce Chatbots",
+      second: "Automated Stock Management",
+      third: "Intelligent Product Recommendations",
+      fourth: "Process Automation",
+    },
   },
   features: {
     title: "Our Features",
@@ -22,6 +28,26 @@ export const en = {
       title: "Smart Automation",
       description:
         "Automate repetitive tasks and focus on what matters most - growing your business.",
+    },
+    speed: {
+      title: "Speed",
+      description:
+        "Double your speed by automating repetitive processes and reducing your team's direct involvement in conversations.",
+    },
+    control: {
+      title: "Enhanced Control",
+      description:
+        "Monitor the progress of conversations with your prospects and clients and oversee automation performance.",
+    },
+    time: {
+      title: "Time Savings",
+      description:
+        "Save valuable time with an AI that handles tasks while you focus on growing your business.",
+    },
+    cost: {
+      title: "Cost Efficiency",
+      description:
+        "Reduce operational costs by automating repetitive tasks and optimizing resource allocation.",
     },
   },
   method: {

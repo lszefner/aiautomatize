@@ -10,6 +10,12 @@ export const es = {
     subtitle:
       "Desarrolla tu negocio en línea con herramientas automatizadas para convertir visitantes en clientes. Te ayudamos a generar más ingresos mientras ahorras tiempo. Habla con un experto hoy.",
     ctaButton: "Hablemos de tus Necesidades",
+    typed: {
+      first: "Chatbots para e-commerce",
+      second: "Gestión automatizada de inventario",
+      third: "Recomendaciones inteligentes de productos",
+      fourth: "Automatización de procesos",
+    },
   },
   features: {
     title: "Nuestras Características",
@@ -22,6 +28,26 @@ export const es = {
       title: "Automatización Inteligente",
       description:
         "Automatiza tareas repetitivas y concéntrate en lo más importante: hacer crecer tu negocio.",
+    },
+    speed: {
+      title: "Rapidez",
+      description:
+        "Duplica tu velocidad automatizando procesos repetitivos y reduciendo la implicación directa de tu equipo en las conversaciones.",
+    },
+    control: {
+      title: "Mayor Control",
+      description:
+        "Monitorea el progreso de las conversaciones con tus prospectos y clientes y supervisa el desempeño de las automatizaciones.",
+    },
+    time: {
+      title: "Ahorro de Tiempo",
+      description:
+        "Gane un tiempo valioso gracias a una IA que gestiona las tareas mientras usted se concentra en expandir su empresa.",
+    },
+    cost: {
+      title: "Eficiencia de Costes",
+      description:
+        "Reduzca los costes operativos automatizando las tareas repetitivas y optimizando la asignación de recursos.",
     },
   },
   method: {
