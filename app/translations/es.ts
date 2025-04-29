@@ -6,15 +6,15 @@ export const es = {
     contact: "Contáctenos",
   },
   hero: {
-    title: "Haz Crecer tu Negocio en Línea",
+    title: "Integramos IA en tu Negocio",
     subtitle:
-      "Desarrolla tu negocio en línea con herramientas automatizadas para convertir visitantes en clientes. Te ayudamos a generar más ingresos mientras ahorras tiempo. Habla con un experto hoy.",
-    ctaButton: "Hablemos de tus Necesidades",
+      "Aprovecha la IA para convertir más visitantes en clientes fieles. Implementamos automatizaciones inteligentes que hacen crecer tus ingresos y ahorran tiempo. Habla hoy con un experto.",
+    ctaButton: "Empieza a Automatizar Hoy",
     typed: {
-      first: "Chatbots para e-commerce",
-      second: "Gestión automatizada de inventario",
-      third: "Recomendaciones inteligentes de productos",
-      fourth: "Automatización de procesos",
+      first: "Chatbots de ventas 24/7",
+      second: "Sincronización de inventario y pedidos",
+      third: "Flujos de upsell personalizados",
+      fourth: "Automatización de extremo a extremo",
     },
   },
   features: {

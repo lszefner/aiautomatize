@@ -6,15 +6,15 @@ export const en = {
     contact: "Contact Us",
   },
   hero: {
-    title: "Grow Your Business Online",
+    title: "We Integrate AI into Your Business",
     subtitle:
-      "Develop your online business with automated tools to convert visitors into customers. We help you generate more revenue while saving time. Talk to an expert today.",
-    ctaButton: "Let's Discuss Your Needs",
+      "Harness the power of AI to turn more visitors into loyal customers. We implement smart automations that grow your revenue and save you time. Talk to an expert today.",
+    ctaButton: "Start Automating Today",
     typed: {
-      first: "E-commerce Chatbots",
-      second: "Automated Stock Management",
-      third: "Intelligent Product Recommendations",
-      fourth: "Process Automation",
+      first: "24/7 Sales Chatbots",
+      second: "Inventory & Order Sync",
+      third: "Personalized Upsell Flows",
+      fourth: "End-to-End Workflow Automation",
     },
   },
   features: {

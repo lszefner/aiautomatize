@@ -36,7 +36,7 @@ export default function Header() {
             <Logo />
           </div>
 
-          <ul className="flex space-x-8 p-4 text-black text-lg font-light">
+          <ul className="flex space-x-8 p-4 text-black text-base sm:text-lg font-light">
             <li>
               <a href="#top" className="hover:text-gray-600">
                 {t.navigation.home}
@@ -57,11 +57,13 @@ export default function Header() {
           {/* Desktop sign in links */}
           <ul className="flex flex-1 items-center justify-end gap-6">
             <li className="relative group">
-              <button className="flex items-center gap-2 text-gray-600 hover:text-gray-900 text-lg">
-                <FlagIcon className="w-5 h-5" />
-                <span className="text-sm">{languageNames[language]}</span>
+              <button className="flex items-center gap-2 text-gray-600 hover:text-gray-900 text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 rounded-lg p-2">
+                <FlagIcon className="w-5 h-5 sm:w-6 sm:h-6" />
+                <span className="hidden sm:inline text-sm">
+                  {languageNames[language]}
+                </span>
               </button>
-              <div className="absolute right-0 mt-2 w-32 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+              <div className="absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 transform origin-top-right scale-95 group-hover:scale-100">
                 {Object.entries(languageNames).map(([lang, name]) => {
                   const Flag =
                     flagComponents[lang as keyof typeof flagComponents];
@@ -71,18 +73,18 @@ export default function Header() {
                       onClick={() =>
                         setLanguage(lang as keyof typeof flagComponents)
                       }
-                      className={`flex items-center gap-2 w-full px-4 py-2 hover:bg-gray-100 ${
-                        language === lang ? "text-blue-500" : ""
+                      className={`flex items-center gap-2 w-full px-4 py-3 hover:bg-gray-100 transition-colors duration-150 ${
+                        language === lang ? "text-blue-500 bg-blue-50" : ""
                       }`}
                     >
-                      <Flag className="w-5 h-5" />
-                      <span className="text-sm">{name}</span>
+                      <Flag className="w-5 h-5 sm:w-6 sm:h-6" />
+                      <span className="text-sm font-medium">{name}</span>
                     </button>
                   );
                 })}
               </div>
             </li>
-            <li>
+            <li className="hidden sm:block">
               <button
                 className="btn group mb-4 w-full bg-gradient-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow hover:bg-[length:100%_150%] sm:mb-0 sm:w-auto"
                 onClick={handleOpenCalendly}

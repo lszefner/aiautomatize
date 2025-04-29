@@ -6,15 +6,15 @@ export const fr = {
     contact: "Contactez-nous",
   },
   hero: {
-    title: "Développez Votre Entreprise en Ligne",
+    title: "Nous Intégrons l’IA à Votre Entreprise",
     subtitle:
-      "Développez votre entreprise en ligne grâce à des outils automatisés pour transformer vos visiteurs en clients. Nous vous aidons à générer plus de revenus tout en économisant du temps. Parlez avec un expert dès aujourd'hui.",
-    ctaButton: "Discutons de vos Besoins",
+      "Exploitez l’IA pour transformer vos visiteurs en clients fidèles. Nous déployons des automatisations intelligentes qui font croître vos revenus tout en vous faisant gagner du temps. Parlez dès aujourd’hui à un expert.",
+    ctaButton: "Commencez à Automatiser",
     typed: {
-      first: "Chatbots pour e-commerce",
-      second: "Gestion des stocks automatisée",
-      third: "Recommandations produits intelligentes",
-      fourth: "Automatisation de processus",
+      first: "Chatbots de vente 24/7",
+      second: "Stocks & commandes synchronisés",
+      third: "Parcours d’upsell personnalisés",
+      fourth: "Automatisation de bout en bout",
     },
   },
   features: {
