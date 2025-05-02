@@ -84,18 +84,20 @@ export default function HeroHome() {
               data-aos-delay={150}
             >
               {t.hero.title} <br />
-              <ReactTyped
-                strings={[
-                  t.hero.typed.first,
-                  t.hero.typed.second,
-                  t.hero.typed.third,
-                  t.hero.typed.fourth,
-                ]}
-                typeSpeed={60}
-                backSpeed={50}
-                backDelay={2000}
-                loop
-              />{" "}
+              <span className="hidden sm:inline">
+                <ReactTyped
+                  strings={[
+                    t.hero.typed.first,
+                    t.hero.typed.second,
+                    t.hero.typed.third,
+                    t.hero.typed.fourth,
+                  ]}
+                  typeSpeed={60}
+                  backSpeed={50}
+                  backDelay={2000}
+                  loop
+                />
+              </span>{" "}
             </h1>
 
             <div className="mx-auto max-w-3xl">
