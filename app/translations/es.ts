@@ -16,6 +16,11 @@ export const es = {
       third: "Flujos de upsell personalizados",
       fourth: "Automatización de extremo a extremo",
     },
+    emailPlaceholder: "Introduce tu correo...",
+    emailSendButton: "Enviar",
+    emailSuccess: "¡Gracias! Nos pondremos en contacto.",
+    emailError: "Por favor, introduce un correo válido.",
+    emailServerError: "Algo salió mal. Intenta de nuevo más tarde.",
   },
   features: {
     title: "Nuestras Características",

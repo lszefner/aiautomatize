@@ -16,6 +16,11 @@ export const en = {
       third: "Personalized Upsell Flows",
       fourth: "End-to-End Workflow Automation",
     },
+    emailPlaceholder: "Enter your email...",
+    emailSendButton: "Send",
+    emailSuccess: "Thanks! We'll be in touch.",
+    emailError: "Please enter a valid email address.",
+    emailServerError: "Something went wrong. Try again later.",
   },
   features: {
     title: "Our Features",

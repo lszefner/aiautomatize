@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import PageIllustration from "@/components/landing/page-illustration";
 import Avatar01 from "@/public/images/avatar-01.jpg";
@@ -7,20 +9,15 @@ import Avatar04 from "@/public/images/avatar-04.jpg";
 import Avatar05 from "@/public/images/avatar-05.jpg";
 import Avatar06 from "@/public/images/avatar-06.jpg";
 import { ReactTyped } from "react-typed";
-import { PhoneCall } from "lucide-react";
 import BusinessCategories from "./business-categories";
-import { PopupModal } from "react-calendly";
 import { useState } from "react";
 import { useLanguage } from "@/app/contexts/LanguageContext";
 
 export default function HeroHome() {
-  const [isCalendlyOpen, setCalendlyOpen] = useState(false);
-  const { t } = useLanguage();
-
-  const handleOpenCalendly = () => {
-    setCalendlyOpen(true);
-  };
-
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [emailSuccess, setEmailSuccess] = useState("");
+  const { t, language } = useLanguage();
   return (
     <section className="relative" id="top">
       <PageIllustration />
@@ -114,29 +111,73 @@ export default function HeroHome() {
                   data-aos="zoom-y-out"
                   data-aos-delay={450}
                 >
-                  <button
-                    onClick={handleOpenCalendly}
-                    className="btn group mb-4 w-full bg-gradient-to-t from-blue-600 to-blue-500 bg-[length:100%_100%] bg-[bottom] text-white shadow hover:bg-[length:100%_150%] sm:mb-0 sm:w-auto"
-                  >
-                    <span className="relative inline-flex items-center font-bold text-lg">
-                      {t.navigation.contact}
-                      <span className="ml-1 tracking-normal text-blue-300 transition-transform group-hover:translate-x-0.5">
-                        <PhoneCall />
-                      </span>
-                    </span>
-                  </button>
-                  {isCalendlyOpen && (
-                    <PopupModal
-                      url="https://calendly.com/liamszefner/30min"
-                      rootElement={
-                        (typeof document !== "undefined" &&
-                          document.getElementById("root")) ||
-                        document.body
+                  <form
+                    className="flex w-full flex-row flex-nowrap items-center bg-white/60 backdrop-blur-md rounded-xl shadow-xl p-1 sm:p-2 border border-slate-200/60 ring-1 ring-blue-100"
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      setEmailError("");
+                      setEmailSuccess("");
+                      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                      if (!emailRegex.test(email)) {
+                        setEmailError(t.hero.emailError);
+                        return;
                       }
-                      open={isCalendlyOpen}
-                      onModalClose={() => setCalendlyOpen(false)}
+                      try {
+                        const res = await fetch("/api/proxy-email", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            email,
+                            language,
+                          }),
+                        });
+                        if (!res.ok) throw new Error("Failed to send");
+                        setEmailSuccess(t.hero.emailSuccess);
+                        setEmail("");
+                      } catch (err) {
+                        setEmail("");
+                        setEmailError(t.hero.emailServerError);
+                      }
+                    }}
+                  >
+                    <input
+                      type="email"
+                      className={`flex-1 min-w-0 rounded-l-xl border-0 bg-white/70 px-3 sm:px-5 py-2 sm:py-3 text-base sm:text-lg shadow-none focus:bg-white/90 focus:ring-2 focus:ring-blue-400/70 transition-all duration-200 outline-none ${!email && emailError ? "text-red-600 placeholder-red-500" : !email && emailSuccess ? "text-green-600 placeholder-green-500" : "text-slate-800 placeholder-slate-400"}`}
+                      placeholder={
+                        emailError
+                          ? emailError
+                          : emailSuccess
+                            ? emailSuccess
+                            : t.hero.emailPlaceholder
+                      }
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                      autoComplete="email"
                     />
-                  )}
+                    <button
+                      type="submit"
+                      className="rounded-r-xl bg-gradient-to-tr from-blue-600 via-blue-500 to-blue-400 text-white font-bold px-4 py-3 text-base sm:text-md shadow-md hover:from-blue-700 hover:to-blue-500 hover:scale-105 active:scale-100 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-300 whitespace-nowrap overflow-hidden truncate min-w-[90px] max-w-[50vw] ml-2"
+                    >
+                      <span className="flex items-center gap-2">
+                        {t.hero.emailSendButton}
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="h-5 w-5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M14 5l7 7m0 0l-7 7m7-7H3"
+                          />
+                        </svg>
+                      </span>
+                    </button>
+                  </form>
                 </div>
               </div>
             </div>

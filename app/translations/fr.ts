@@ -6,16 +6,21 @@ export const fr = {
     contact: "Contactez-nous",
   },
   hero: {
-    title: "Nous Intégrons l’IA à Votre Entreprise",
+    title: "Nous Intégrons l'IA à Votre Entreprise",
     subtitle:
-      "Exploitez l’IA pour transformer vos visiteurs en clients fidèles. Nous déployons des automatisations intelligentes qui font croître vos revenus tout en vous faisant gagner du temps. Parlez dès aujourd’hui à un expert.",
+      "Exploitez l'IA pour transformer vos visiteurs en clients fidèles. Nous déployons des automatisations intelligentes qui font croître vos revenus tout en vous faisant gagner du temps. Parlez dès aujourd'hui à un expert.",
     ctaButton: "Commencez à Automatiser",
     typed: {
       first: "Chatbots de vente 24/7",
       second: "Stocks & commandes synchronisés",
-      third: "Parcours d’upsell personnalisés",
+      third: "Parcours d'upsell personnalisés",
       fourth: "Automatisation de bout en bout",
     },
+    emailPlaceholder: "Entrez votre email...",
+    emailSendButton: "Envoyer",
+    emailSuccess: "Merci ! Nous vous contacterons bientôt.",
+    emailError: "Veuillez entrer une adresse email valide.",
+    emailServerError: "Une erreur est survenue. Réessayez plus tard.",
   },
   features: {
     title: "Nos Fonctionnalités",

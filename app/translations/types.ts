@@ -15,6 +15,11 @@ export type TranslationKeys = {
       third: string;
       fourth: string;
     };
+    emailPlaceholder: string;
+    emailSendButton: string;
+    emailSuccess: string;
+    emailError: string;
+    emailServerError: string;
   };
   features: {
     title: string;
