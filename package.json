@@ -1,12 +1,13 @@
 {
-  "name": "simple-next",
+  "name": "aiautomatize",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "postinstall": "next-sitemap"
   },
   "dependencies": {
     "@headlessui/react": "^2.0.4",
@@ -18,6 +19,7 @@
     "country-flag-icons": "^1.5.16",
     "lucide-react": "^0.469.0",
     "next": "^15.3.2",
+    "next-sitemap": "^4.2.3",
     "prettier-plugin-tailwindcss": "^0.6.5",
     "react": "19.0.0",
     "react-calendly": "^4.3.1",
