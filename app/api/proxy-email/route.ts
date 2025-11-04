@@ -1,7 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 
+const EMAIL_WEBHOOK_URL = process.env.EMAIL_WEBHOOK_URL;
+
 export async function POST(req: NextRequest) {
   try {
+    if (!EMAIL_WEBHOOK_URL) {
+      console.error("EMAIL_WEBHOOK_URL environment variable is not set");
+      return NextResponse.json(
+        { error: "Server configuration error" },
+        { status: 500 }
+      );
+    }
+
     const body = await req.json();
     const { email, language } = body;
 
@@ -18,17 +28,14 @@ export async function POST(req: NextRequest) {
       `Processing request: email=${email}, language=${validLanguage}`
     );
 
-    const resp = await fetch(
-      "https://primary-production-3b08.up.railway.app/webhook/ba0ad847-da14-4649-9e22-ab6ed239386d",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email,
-          language: validLanguage,
-        }),
-      }
-    );
+    const resp = await fetch(EMAIL_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email,
+        language: validLanguage,
+      }),
+    });
 
     if (!resp.ok) {
       console.error(`Error from webhook: ${resp.status} ${resp.statusText}`);
@@ -39,7 +46,16 @@ export async function POST(req: NextRequest) {
     }
 
     const text = await resp.text();
-    return new NextResponse(text, { status: resp.status });
+    // Try to parse as JSON, otherwise return text
+    try {
+      const json = JSON.parse(text);
+      return NextResponse.json(json, { status: 200 });
+    } catch {
+      return NextResponse.json(
+        { success: true, message: text },
+        { status: 200 }
+      );
+    }
   } catch (err: any) {
     console.error("Proxy error:", err);
     return NextResponse.json(

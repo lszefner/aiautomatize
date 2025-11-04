@@ -131,12 +131,18 @@ export default function HeroHome() {
                             language,
                           }),
                         });
-                        if (!res.ok) throw new Error("Failed to send");
+
+                        const data = await res.json();
+
+                        if (!res.ok) {
+                          throw new Error(data.error || "Failed to send");
+                        }
+
                         setEmailSuccess(t.hero.emailSuccess);
                         setEmail("");
-                      } catch (err) {
+                      } catch (err: any) {
                         setEmail("");
-                        setEmailError(t.hero.emailServerError);
+                        setEmailError(err.message || t.hero.emailServerError);
                       }
                     }}
                   >
