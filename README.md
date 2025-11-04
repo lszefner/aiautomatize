@@ -1,32 +1,61 @@
-# Free Tailwind landing page template
+# AI Automatize Website
 
-![Simple TailwindCSS template preview](https://github.com/cruip/tailwind-landing-page-template/assets/2683512/f9a98fab-a1bc-4fb5-8572-4de0b6bd932a)
+A modern, multilingual landing page for AI Automatize - a service that helps businesses integrate AI-powered automation to improve conversion rates, save time, and scale operations.
 
-**Simple Light** is a free landing page template built on top of **TailwindCSS** and fully coded in **React** / **Next.js**. Simple light is designed to provide all the basic components a developer need to create a landing page for SaaS products, online services, and more.
-Use it for whatever you want, and be sure to reach us out on X if you build anything cool/useful with it.
-Created and maintained with ❤️ by [Cruip.com](https://cruip.com/).
+**Live Site:** [https://www.aiautomatize.online](https://www.aiautomatize.online)
 
-_Version 1.3.3 built with Tailwind CSS and React + Vite is available [here](https://github.com/cruip/tailwind-landing-page-template/releases/tag/1.3.3)._
+## Features
 
-## Live demo
+- 🌍 **Multi-language Support** - English, Spanish, and French
+- 📧 **Email Subscription** - Integrated email capture with webhook processing
+- 📅 **Calendly Integration** - Schedule meetings directly from the site
+- 🎨 **Modern UI** - Built with Tailwind CSS and animated components
+- ⚡ **Performance** - Next.js 15 with React Server Components
+- 🔍 **SEO Optimized** - Automatic sitemap generation
+- 📊 **Analytics** - Vercel Analytics integration
 
-Check the live demo here 👉️ [https://simple.cruip.com/](https://simple.cruip.com/)
+## Tech Stack
 
-## Simple Pro
+- **Framework:** [Next.js 15](https://nextjs.org/) with App Router
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **UI Components:** Headless UI, Lucide React
+- **Animations:** AOS (Animate On Scroll), React Typed
+- **Scheduling:** React Calendly
+- **Deployment:** Optimized for Vercel
 
-[![Simple Pro](https://github.com/cruip/tailwind-landing-page-template/assets/2683512/992be2ba-3de7-4838-be41-12e85686c193)](https://cruip.com/)
+## Getting Started
 
-## Design files
+### Prerequisites
 
-If you need the design files, you can download them from Figma's Community 👉 https://bit.ly/3HOZMpf
+- Node.js 18+ and npm/yarn/pnpm
 
-## Usage
+### Installation
 
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+1. Clone the repository:
 
-### Getting Started
+```bash
+git clone <repository-url>
+cd website
+```
 
-First, run the development server:
+2. Install dependencies:
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+3. Create a `.env.local` file in the root directory:
+
+```env
+EMAIL_WEBHOOK_URL=https://your-webhook-url-here
+```
+
+4. Run the development server:
 
 ```bash
 npm run dev
@@ -36,52 +65,160 @@ yarn dev
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+```
+website/
+├── app/
+│   ├── api/
+│   │   └── proxy-email/      # Email subscription API endpoint
+│   ├── contexts/
+│   │   └── LanguageContext.tsx  # Multi-language context provider
+│   ├── translations/         # Translation files (en, es, fr)
+│   ├── css/                   # Global styles
+│   ├── layout.tsx             # Root layout
+│   └── (default)/
+│       └── page.tsx          # Home page
+├── components/
+│   ├── landing/              # Landing page components
+│   │   ├── hero-home.tsx     # Hero section with email form
+│   │   ├── features-planet.tsx
+│   │   ├── method.tsx
+│   │   ├── large-testimonial.tsx
+│   │   └── cta.tsx           # Call-to-action with Calendly
+│   └── ui/                   # Reusable UI components
+│       ├── header.tsx
+│       ├── footer.tsx
+│       └── logo.tsx
+├── public/                   # Static assets
+└── package.json
+```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Create a `.env.local` file with the following variables:
 
-### Learn More
+```env
+# Email Webhook URL
+# This is the webhook URL for processing email subscriptions
+EMAIL_WEBHOOK_URL=https://primary-production-3b08.up.railway.app/webhook/ba0ad847-da14-4649-9e22-ab6ed239386d
+```
 
-To learn more about Next.js, take a look at the following resources:
+**Note:** Never commit `.env.local` to version control. It's already included in `.gitignore`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Available Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+- `npm run dev` - Start development server with Turbopack
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run postbuild` - Generate sitemap (runs automatically after build)
 
-### Deploy on Vercel
+## Features Overview
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Email Subscription
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The email subscription form in the hero section:
 
-### Support notes
+- Validates email format client-side
+- Sends to `/api/proxy-email` endpoint
+- Includes language context for proper routing
+- Shows success/error messages
+- Processes through webhook integration
 
-This template has been developed with the App Router (`app`) and React Server Components. If you're unfamiliar with these beta features, you can find more information about them on the Next.js beta documentation page. So, please note that any request dealing with React (e.g. extra features, customisations, et cetera) is to be considered out of the support scope.
+### Multi-language Support
 
-For more information about what support covers, please see our (FAQs)[https://cruip.com/faq/].
+The site supports three languages:
 
-## Credits
+- English (`en`)
+- Spanish (`es`)
+- French (`fr`)
 
-- [Nucleo](https://nucleoapp.com/)
+Language switching is handled via `LanguageContext` and translation files are located in `app/translations/`.
 
-## Terms and License
+### API Routes
 
-- Released under the [GPL](https://www.gnu.org/licenses/gpl-3.0.html).
-- Copyright 2024 [Cruip](https://cruip.com/).
-- Use it for personal and commercial projects, but please don't republish, redistribute, or resell the template.
-- Attribution is not required, although it is really appreciated.
+- `/api/proxy-email` - POST endpoint for email subscriptions
+  - Validates email and language
+  - Forwards to configured webhook URL
+  - Returns JSON response with success/error status
 
-## About Us
+## Deployment
 
-We're an Italian developer/designer duo creating high-quality design/code resources for developers, makers, and startups.
+### Vercel (Recommended)
 
-## Stay in the loop
+1. Push your code to GitHub/GitLab/Bitbucket
+2. Import the project in [Vercel](https://vercel.com)
+3. Add environment variables in the Vercel dashboard
+4. Deploy
 
-If you would like to know when we release new resources, you can follow [@pacovitiello](https://x.com/pacovitiello) and [@DavidePacilio](https://x.com/DavidePacilio) on X, or you can subscribe to our [newsletter](https://cruip.com/newsletter/).
+### Other Platforms
+
+The site can be deployed to any platform that supports Next.js:
+
+- Netlify
+- Railway
+- AWS Amplify
+- Self-hosted with Node.js
+
+Make sure to:
+
+- Set all required environment variables
+- Run `npm run build` before deployment
+- Configure the production domain in `next-sitemap.config.js`
+
+## Customization
+
+### Adding Translations
+
+Edit the translation files in `app/translations/`:
+
+- `en.ts` - English
+- `es.ts` - Spanish
+- `fr.ts` - French
+
+Add new keys to the `types.ts` file to maintain type safety.
+
+### Styling
+
+The project uses Tailwind CSS. Customize styles in:
+
+- `tailwind.config.js` - Tailwind configuration
+- `app/css/style.css` - Global styles
+- Component files - Inline Tailwind classes
+
+### Content
+
+Update content by editing:
+
+- Translation files for text content
+- Component files in `components/landing/` for layout
+- `app/layout.tsx` for metadata
+
+## Security Notes
+
+- ✅ Webhook URLs are stored in environment variables
+- ✅ Email validation is performed both client and server-side
+- ✅ API routes include error handling
+- ⚠️ Never commit `.env.local` or expose API keys
+
+## Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+## License
+
+This project is private and proprietary.
+
+## Support
+
+For issues or questions, please contact the development team.
+
+---
+
+Built with ❤️ using Next.js and Tailwind CSS
